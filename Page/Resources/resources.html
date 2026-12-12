@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料库 · SIC Web</title>
+  <script type="module" crossorigin src="/sic-web/assets/resources-_GzcSwhf.js"></script>
+  <link rel="modulepreload" crossorigin href="/sic-web/assets/supabase-CvfcJvS_.js">
+  <link rel="modulepreload" crossorigin href="/sic-web/assets/auth-C2d11UcG.js">
+  <link rel="modulepreload" crossorigin href="/sic-web/assets/guard-DJt8u0oL.js">
+  <link rel="stylesheet" crossorigin href="/sic-web/assets/guard-CFdsmBy3.css">
+  <link rel="stylesheet" crossorigin href="/sic-web/assets/resources-BmhZpykn.css">
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      SIC<span class="brand-dot">.</span>
+    </a>
+    <nav>
+      <a href="/">首页</a>
+      <a href="/Page/Chat/chat.html">聊天</a>
+      <a href="/Page/Admin/admin.html">管理</a>
+    </nav>
+  </header>
+  <main class="page-main">
+    <div class="page-title">
+      <p class="eyebrow">RESOURCES</p>
+      <h1>代码资料库</h1>
+      <p>当前身份：<span class="role-tag" id="role-tag">加载中...</span></p>
+    </div>
+
+    <div class="res-layout">
+      <section class="panel">
+        <div class="res-head">
+          <h2>资料列表</h2>
+          <button class="btn btn-outline" id="refresh-btn">刷新</button>
+        </div>
+        <div id="res-list">
+          <p class="res-empty">加载中...</p>
+        </div>
+      </section>
+
+      <aside class="panel" id="upload-panel">
+        <h2>上传资料</h2>
+        <p class="res-hint">选择文件上传，单文件不超过 25MB。文件会存进项目仓库，成员可在列表下载。</p>
+        <form id="res-form">
+          <div class="field">
+            <label for="res-title">标题</label>
+            <input type="text" id="res-title" required placeholder="例如：2026 年度报告">
+          </div>
+          <div class="field">
+            <label for="res-file">选择文件</label>
+            <input type="file" id="res-file" required>
+            <p class="field-hint" id="res-file-info">未选择文件（最大 25MB）</p>
+          </div>
+          <div class="field">
+            <label for="res-vis">可见范围</label>
+            <select id="res-vis">
+              <option value="internal">内部（仅成员）</option>
+              <option value="public">公开</option>
+            </select>
+          </div>
+          <p class="form-error hidden" id="res-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary" id="res-submit">上传</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

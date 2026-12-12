@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成员聊天 · SIC Web</title>
+  <script type="module" crossorigin src="/sic-web/assets/chat-BhCa35F0.js"></script>
+  <link rel="modulepreload" crossorigin href="/sic-web/assets/supabase-CvfcJvS_.js">
+  <link rel="modulepreload" crossorigin href="/sic-web/assets/auth-C2d11UcG.js">
+  <link rel="modulepreload" crossorigin href="/sic-web/assets/guard-DJt8u0oL.js">
+  <link rel="stylesheet" crossorigin href="/sic-web/assets/guard-CFdsmBy3.css">
+  <link rel="stylesheet" crossorigin href="/sic-web/assets/chat-DfxJ4wu4.css">
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      SIC<span class="brand-dot">.</span>
+    </a>
+    <nav>
+      <a href="/">首页</a>
+      <a href="/Page/Resources/resources.html">资料库</a>
+      <a href="/Page/Admin/admin.html">管理</a>
+    </nav>
+  </header>
+  <main class="page-main chat-main">
+    <div class="page-title">
+      <p class="eyebrow">CHAT</p>
+      <h1>成员聊天</h1>
+      <p>当前身份：<span class="role-tag" id="role-tag">加载中...</span> · 在线 <span id="online-count">0</span> 人</p>
+    </div>
+
+    <section class="chat-panel">
+      <div class="chat-messages" id="chat-messages" aria-live="polite">
+        <p class="chat-empty" id="chat-empty">加载消息中...</p>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" maxlength="2000" placeholder="输入消息，按回车发送" autocomplete="off" aria-label="消息内容">
+        <button type="submit" class="btn btn-primary" id="chat-send">发送</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
