@@ -1,1 +1,0 @@
-import{g as a,b as r,c as t}from"./auth-C2d11UcG.js";async function l(o){const e=await a();if(!e)return location.replace("/Page/Login/login.html"),null;const n=await r();return t(n,o)?{session:e,role:n}:(location.replace("/"),null)}export{l as r};
