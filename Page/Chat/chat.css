@@ -1,0 +1,114 @@
+.chat-main {
+  max-width: 900px;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 60vh;
+  min-height: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.chat-empty {
+  margin: auto;
+  color: var(--faint);
+  font-size: var(--fs-sm);
+}
+
+.chat-msg {
+  max-width: 78%;
+  align-self: flex-start;
+}
+
+.chat-msg.mine {
+  align-self: flex-end;
+}
+
+.chat-msg-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-xs);
+}
+
+.chat-msg-author {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.chat-msg time {
+  color: var(--faint);
+}
+
+.chat-msg-body {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  line-height: 1.55;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.chat-msg.mine .chat-msg-body {
+  background: var(--primary-soft);
+  border-color: oklch(0.44 0.075 160 / 0.2);
+}
+
+.chat-error {
+  align-self: center;
+  color: var(--danger);
+  font-size: var(--fs-xs);
+}
+
+.chat-form {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.chat-form input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px oklch(0.44 0.075 160 / 0.12);
+}
+
+.chat-form .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .chat-panel {
+    height: 70vh;
+  }
+  .chat-msg {
+    max-width: 90%;
+  }
+}

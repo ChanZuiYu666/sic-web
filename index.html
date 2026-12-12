@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIC 实验室官网：研究介绍、成果与成员协作平台">
+  <title>SIC Web · 实验室官网</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>SIC<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/" class="active">首页</a>
+      <a href="/Page/Resources/resources.html" id="nav-resources">资料库</a>
+      <a href="/Page/Chat/chat.html" id="nav-chat">聊天</a>
+      <a href="/Page/Admin/admin.html" id="nav-admin">管理</a>
+    </nav>
+    <div class="header-actions">
+      <span class="role-chip" id="role-badge">游客</span>
+      <a href="/Page/Login/login.html" class="btn btn-primary" id="nav-login">登录</a>
+      <a href="#" class="btn btn-outline hidden" id="nav-logout">退出</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">SIC LAB · RESEARCH &amp; ENGINEERING</p>
+        <h1>把研究，沉淀为<br><em>可复用的成果。</em></h1>
+        <p class="hero-lede">这里是 SIC 实验室的公开窗口。了解我们的研究方向、浏览论文与项目成果，成员可进入资料库与实时协作空间。</p>
+        <div class="hero-actions">
+          <a href="#explore" class="btn btn-primary">
+            探索内容
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="/Page/Resources/resources.html" class="btn btn-outline" id="hero-resources">进入资料库</a>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="实验室概览">
+        <div class="stat">
+          <span class="stat-num" data-stat>—</span>
+          <span class="stat-label">研究方向</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-stat>—</span>
+          <span class="stat-label">发表成果</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-stat>—</span>
+          <span class="stat-label">开放资源</span>
+        </div>
+        <p class="stat-note">数据待接入后台后显示</p>
+      </aside>
+    </section>
+
+    <section class="explore" id="explore">
+      <div class="section-head">
+        <p class="eyebrow">EXPLORE</p>
+        <h2>从这里开始</h2>
+      </div>
+      <div class="cards">
+        <a class="card card-feature" href="#">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span>
+          <h3>实验室介绍</h3>
+          <p>研究方向、团队成员与合作信息。</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card" href="#">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span>
+          <h3>论文与成果</h3>
+          <p>最新发表与项目展示。</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card" id="card-resources" href="/Page/Resources/resources.html">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+          <h3>代码资料库</h3>
+          <p>成员上传、下载与检索内部资料。</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card" id="card-chat" href="/Page/Chat/chat.html">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.2-4A8 8 0 1 1 21 12z"/></svg></span>
+          <h3>成员聊天</h3>
+          <p>登录后进入实时交流空间。</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card" id="card-admin" href="/Page/Admin/admin.html">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg></span>
+          <h3>管理后台</h3>
+          <p>成员与内容管理，仅管理员可见。</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>SIC Web</span>
+    <span>实验室官网 · 成员协作平台</span>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
