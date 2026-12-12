@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -24,24 +22,16 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # 构建产物路径带 /sic-web/ 前缀，并注入前端要连的 Supabase 公开配置
       - run: npm run build
         env:
           VITE_BASE_PATH: /sic-web/
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
           VITE_SITE_URL: https://chanzuiyu666.github.io/sic-web/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # 用 404.html 副本兜底：直接打开 /sic-web/Page/xxx/ 也能加载（单页回退）
+      - run: cp dist/index.html dist/404.html
+      - uses: peaceiris/actions-gh-pages@v3
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
