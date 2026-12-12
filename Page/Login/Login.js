@@ -52,5 +52,5 @@ form.addEventListener('submit', async (e) => {
     show(formError, null, msg);
     return;
   }
-  location.href = '/';
+  location.href = import.meta.env.BASE_URL || '/';
 });
