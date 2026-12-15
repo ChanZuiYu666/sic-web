@@ -1,6 +1,6 @@
 # SIC Web
 
-实验室官网：宣传主页 + 成员登录 + 四级权限。
+实验室官网：宣传主页 + 成员登录 + 代码资料库 + 成员聊天，使用 Supabase 作为后端，部署在 GitHub Pages（子路径 `/sic-web/`）。
 
 ## 四级权限
 
@@ -8,70 +8,55 @@
 |---|---|---|
 | 游客 guest | 不登录 | 看公开内容 |
 | 用户 user | 登录成员 | 上传/下载资料、聊天 |
-| 管理员 admin | 管理日常内容 | 用户能力 + 管成员、管资料 |
-| 最高管理员 super_admin | 全部权限 | 管理员能力 + 删库/重置/改密钥、提升他人为管理员 |
+| 管理员 admin | 管理日常内容 | 用户能力 + 管成员、管资料、审核报名 |
+| 最高管理员 super_admin | 全部权限 | 管理员能力 + 删除成员；唯一账号 |
 
-## 本地跑起来（还差一步：Supabase 配置）
+## 本地运行
 
-代码已写好，但登录要连真后台，必须先建 Supabase 项目：
-
-1. 去 supabase.com 注册（免费），新建一个项目，区域选离你近的。
-2. 进项目 → Settings → API，复制 `Project URL` 和 `anon public` key。
-3. 把 `.env.example` 复制成 `.env`，填入：
-
-```
-VITE_SUPABASE_URL=你的Project URL
-VITE_SUPABASE_ANON_KEY=你的anon public key
-VITE_SITE_URL=http://你的本地地址
-```
-
-4. 进项目 → SQL Editor，把 `schema.sql` 全文粘贴进去运行。
-5. 在 Authentication → Providers 确认 Email 开启；在 Authentication → Users 用 `Add user` 手动添加第一个账号（邀请制，不开放注册）。
-6. 把第一个账号设为最高管理员：在 SQL Editor 执行（把邮箱换成你的）：
-
-```sql
-update public.profiles set role = 'super_admin'
-where id = (select id from auth.users where email = '你的邮箱');
-```
-
-7. 安装依赖并启动：
+1. `.env` 填入 Supabase 的 `VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`（publishable key）和 `VITE_SITE_URL=http://localhost:5173`。
+2. 安装依赖并启动：
 
 ```
 npm install
 npm run dev
 ```
 
-构建：`npm run build`（产物在 `dist/`）。
+3. 浏览器打开 `http://localhost:5173/`（不能直接双击 HTML 打开）。
 
-## 环境说明
+PowerShell 若拦截 `npm.ps1`，改用 `npm.cmd run dev` / `npm.cmd run build`。
 
-本机是 ARM64 Windows 且缺 VC++ 运行库，原生 rollup 会报 DLL 错误。这是本机环境问题，不影响部署（Cloudflare Pages 是 Linux）。若本机要构建，临时在 `package.json` 加：
-
-```json
-"overrides": { "rollup": "npm:@rollup/wasm-node@4.70.2" }
-```
-
-然后删掉 `node_modules` 和 `package-lock.json` 重新 `npm install` 即可。部署前删掉这个 override。
+构建：`npm.cmd run build`（产物在 `dist/`）。
 
 ## 页面与权限
 
 | 页面 | 路径 | 可见等级 |
 |---|---|---|
-| 主页 | `/` | 所有人（游客可见公开内容） |
+| 主页 | `/` | 所有人（登录后出现资料库/聊天/管理导航） |
 | 登录 | `/Page/Login/login.html` | 未登录 |
+| 招新报名 | `/Page/Join/join.html` | 所有人 |
 | 资料库 | `/Page/Resources/resources.html` | 用户及以上 |
 | 聊天 | `/Page/Chat/chat.html` | 用户及以上 |
 | 管理 | `/Page/Admin/admin.html` | 管理员及以上 |
+| 个人主页 | `/Page/Profile/profile.html` | 已登录成员 |
 
-内页有页面级守卫（未登录跳登录页，权限不足跳首页），后端还要靠 RLS 兜底。
+内页有页面级守卫（未登录跳登录页，权限不足跳首页），后端由 Supabase RLS 兜底。
 
 ## 目录
 
-- `src/tokens.css` — 设计系统（颜色/字号/间距/圆角/动效），改这里全站生效
+- `index.html` — 首页
+- `src/tokens.css` — 设计系统（颜色/字号/间距/圆角/动效/明暗主题变量）
+- `src/theme.js` — 明暗主题切换
 - `src/style.css` / `src/page.css` — 主页 / 内页样式
 - `src/auth.js` — 四级权限定义
 - `src/guard.js` — 页面级权限守卫
 - `src/session.js` — 会话与角色读取
 - `src/supabase.js` — 后台连接
-- `Page/Login|Resources|Chat|Admin/` — 各功能页
-- `schema.sql` — 数据库表 + RLS 权限
+- `src/main.js` — 首页逻辑
+- `Page/Login|Join|Resources|Chat|Admin|Profile/` — 各功能页
+- `public/images/` — 首页图片
+- `.github/workflows/deploy.yml` — push 到 master 自动构建并发布 gh-pages
+
+## 说明
+
+- 数据库表、RLS 策略与函数均已在 Supabase 线上项目完成配置，仓库中不再保存 SQL 脚本。
+- 详细交接信息（待办、已知坑等）见 `HANDOFF.md`。

@@ -136,7 +136,7 @@ body {
 .field input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px oklch(0.44 0.075 160 / 0.12);
+  box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
 .field input.invalid {
@@ -152,9 +152,9 @@ body {
 .form-error {
   margin-bottom: var(--sp-4);
   padding: var(--sp-3);
-  border: 1px solid oklch(0.55 0.18 25 / 0.35);
+  border: 1px solid var(--danger-line);
   border-radius: var(--r-sm);
-  background: oklch(0.55 0.18 25 / 0.06);
+  background: var(--danger-soft);
   color: var(--danger);
   font-size: var(--fs-sm);
 }
@@ -188,6 +188,14 @@ body {
 .back:hover {
   color: var(--primary);
 }
+
+/* 登录页主题按钮：表单面板右上角 */
+.form-panel { position: relative; }
+.login-theme { position: absolute; top: var(--sp-5); right: var(--sp-5); }
+
+/* 入场动效：左右面板错峰淡入上移 */
+.brand-panel { animation: enter-up var(--t-enter) var(--ease-enter) both; }
+.form-panel { animation: enter-up var(--t-enter) var(--ease-enter) 80ms both; }
 
 @media (max-width: 800px) {
   .login-layout {

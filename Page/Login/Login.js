@@ -1,3 +1,4 @@
+import '../../src/theme.js';
 import { supabase } from '../../src/supabase.js';
 
 const form = document.getElementById('login-form');

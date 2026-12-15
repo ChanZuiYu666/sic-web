@@ -1,17 +1,9 @@
 import './style.css';
-import { getSession, getRole, signOut } from './session.js';
+import './theme.js'; // 主题切换（模块内自动绑定按钮）
+import { getSession, getRole } from './session.js';
 import { ROLE_LABEL, can, PERMISSION } from './auth.js';
 
 const $ = (id) => document.getElementById(id);
-
-function lockNav(id, allowed, hint) {
-  const el = $(id);
-  if (!el) return;
-  if (!allowed) {
-    el.classList.add('locked');
-    el.title = hint;
-  }
-}
 
 async function init() {
   const session = await getSession();
@@ -21,30 +13,17 @@ async function init() {
 
   if (session) {
     $('nav-login').classList.add('hidden');
-    $('nav-logout').classList.remove('hidden');
-  }
-  $('nav-logout').addEventListener('click', async (e) => {
-    e.preventDefault();
-    await signOut();
-    location.reload();
-  });
-
-  const allowResources = can(role, PERMISSION.VIEW_INTERNAL);
-  const allowChat = can(role, PERMISSION.CHAT);
-  const allowAdmin = can(role, PERMISSION.MANAGE_MEMBERS);
-
-  for (const [id, allowed] of [
-    ['card-resources', allowResources],
-    ['card-chat', allowChat],
-    ['card-admin', allowAdmin],
-  ]) {
-    $(id).classList.toggle('locked', !allowed);
+    $('nav-profile').classList.remove('hidden');
   }
 
-  lockNav('nav-resources', allowResources, '登录后可用');
-  lockNav('nav-chat', allowChat, '登录后可用');
-  lockNav('nav-admin', allowAdmin, '仅管理员可用');
-  lockNav('hero-resources', allowResources, '登录后可用');
+  // 登录后隐藏首页「加入我们」（已是成员，无需再报名）
+  const heroJoin = $('hero-join');
+  if (heroJoin) heroJoin.classList.toggle('hidden', !!session);
+
+  // 资料库 / 聊天：登录即可见；管理：仅管理员及以上可见
+  $('nav-resources').classList.toggle('hidden', !session);
+  $('nav-chat').classList.toggle('hidden', !session);
+  $('nav-admin').classList.toggle('hidden', !can(role, PERMISSION.MANAGE_MEMBERS));
 }
 
 init();

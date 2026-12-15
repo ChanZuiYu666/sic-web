@@ -14,6 +14,10 @@
   --accent: oklch(0.66 0.12 55);
   --border: oklch(0.9 0.006 85);
   --danger: oklch(0.55 0.18 25);
+  --danger-soft: oklch(0.55 0.18 25 / 0.06);
+  --danger-line: oklch(0.55 0.18 25 / 0.35);
+  --primary-ring: oklch(0.44 0.075 160 / 0.12);
+  --primary-line: oklch(0.44 0.075 160 / 0.2);
 
   /* 字体：中文系统栈（体积考虑），标题衬线建立编辑感，正文无衬线 */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
@@ -35,8 +39,10 @@
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
   --sp-4: 1rem;
+  --sp-5: 1.25rem;
   --sp-6: 1.5rem;
   --sp-8: 2rem;
+  --sp-10: 2.5rem;
   --sp-12: 3rem;
   --sp-16: 4rem;
   --sp-20: 5rem;
@@ -51,11 +57,78 @@
   --shadow-1: 0 1px 2px oklch(0.2 0.02 250 / 0.05);
   --shadow-2: 0 4px 14px oklch(0.2 0.02 250 / 0.07);
 
+  /* 玻璃质感：半透明表面 + 细边框（浅色态） */
+  --surface-glass: oklch(1 0 0 / 0.72);
+  --header-glass: oklch(0.978 0.006 85 / 0.82);
+  --glass-blur: 14px;
+  --hairline: oklch(0.2 0.02 250 / 0.06);
+
   /* 动效：快入慢出，禁用弹跳 */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 140ms;
   --t: 220ms;
+  --t-enter: 420ms;
+
+  color-scheme: light;
 }
+
+/* 深色主题：深灰底、降低对比刺眼、主色提亮，仍保持克制专业 */
+html[data-theme="dark"] {
+  --bg: oklch(0.19 0.012 250);
+  --surface: oklch(0.235 0.014 250);
+  --surface-2: oklch(0.275 0.016 250);
+  --text: oklch(0.92 0.008 250);
+  --muted: oklch(0.7 0.012 250);
+  --faint: oklch(0.55 0.012 250);
+  --primary: oklch(0.72 0.09 160);
+  --primary-strong: oklch(0.8 0.09 160);
+  --primary-soft: oklch(0.3 0.03 160);
+  --accent: oklch(0.75 0.11 55);
+  --border: oklch(0.35 0.014 250);
+  --danger: oklch(0.68 0.16 25);
+  --danger-soft: oklch(0.68 0.16 25 / 0.12);
+  --danger-line: oklch(0.68 0.16 25 / 0.4);
+  --primary-ring: oklch(0.72 0.09 160 / 0.18);
+  --primary-line: oklch(0.72 0.09 160 / 0.32);
+  --surface-glass: oklch(0.235 0.014 250 / 0.72);
+  --header-glass: oklch(0.19 0.012 250 / 0.82);
+  --hairline: oklch(0.95 0.01 250 / 0.08);
+  --shadow-1: 0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-2: 0 4px 16px oklch(0 0 0 / 0.42);
+
+  color-scheme: dark;
+}
+
+/* 全站通用动效原语（对齐参考项目：克制、专业、可访问）
+   元素只需加 .enter 或 .enter-1/2/3 即可获得错峰入场。 */
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes soft-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.9); }
+}
+@keyframes presence-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--primary-ring); }
+  50% { opacity: 0.75; box-shadow: 0 0 0 4px var(--primary-ring); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.enter { animation: enter-up var(--t-enter) var(--ease-enter) both; }
+.enter-1 { animation: enter-up var(--t-enter) var(--ease-enter) 60ms both; }
+.enter-2 { animation: enter-up var(--t-enter) var(--ease-enter) 120ms both; }
+.enter-3 { animation: enter-up var(--t-enter) var(--ease-enter) 180ms both; }
+.enter-fade { animation: enter-fade var(--t-enter) var(--ease-enter) both; }
+.breathe { animation: soft-breathe 2.8s ease-in-out infinite; }
+.loading { animation: soft-breathe 1.6s ease-in-out infinite; color: var(--faint); }
 
 *,
 *::before,
@@ -103,6 +176,25 @@ input {
 .hidden {
   display: none !important;
 }
+
+/* 图标按钮（主题切换等）：线性图标、克制交互 */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.icon-btn svg { width: 1.05rem; height: 1.05rem; }
+.icon-btn:hover { color: var(--primary); border-color: var(--primary-line); background: var(--primary-soft); }
+.icon-btn:active { transform: scale(0.94); }
 
 .eyebrow {
   font-size: var(--fs-xs);

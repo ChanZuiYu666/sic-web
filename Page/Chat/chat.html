@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>成员聊天 · SIC Web</title>
+  <script>try{if(localStorage.getItem('sic-web-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 </head>
 <body>
   <header class="page-header">
@@ -15,25 +16,55 @@
       <a href="/">首页</a>
       <a href="/Page/Resources/resources.html">资料库</a>
       <a href="/Page/Admin/admin.html">管理</a>
+      <a href="/Page/Profile/profile.html">我的</a>
     </nav>
+    <button type="button" class="icon-btn theme-toggle" aria-label="切换主题"></button>
   </header>
   <main class="page-main chat-main">
     <div class="page-title">
       <p class="eyebrow">CHAT</p>
       <h1>成员聊天</h1>
-      <p>当前身份：<span class="role-tag" id="role-tag">加载中...</span> · 在线 <span id="online-count">0</span> 人</p>
+      <p>当前身份：<span class="role-tag" id="role-tag">加载中...</span></p>
     </div>
 
-    <section class="chat-panel">
-      <div class="chat-messages" id="chat-messages" aria-live="polite">
-        <p class="chat-empty" id="chat-empty">加载消息中...</p>
-      </div>
-      <form class="chat-form" id="chat-form">
-        <input type="text" id="chat-input" maxlength="2000" placeholder="输入消息，按回车发送" autocomplete="off" aria-label="消息内容">
-        <button type="submit" class="btn btn-primary" id="chat-send">发送</button>
-      </form>
-    </section>
+    <div class="chat-layout">
+      <aside class="chat-sidebar">
+        <div class="chat-sidebar-head">
+          <h2>会话</h2>
+          <button class="chat-new-btn" id="new-dm" title="新建私聊" aria-label="新建私聊">＋</button>
+        </div>
+        <div id="room-list" class="room-list">
+          <p class="chat-empty">加载中...</p>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-panel-head">
+          <span class="chat-room-title" id="room-title">群聊 · 全体成员</span>
+          <span class="chat-online">在线 <span id="online-count">0</span> 人</span>
+        </div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite">
+          <p class="chat-empty" id="chat-empty">加载消息中...</p>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <input type="text" id="chat-input" maxlength="2000" placeholder="输入消息，按回车发送" autocomplete="off" aria-label="消息内容">
+          <button type="submit" class="btn btn-primary" id="chat-send">发送</button>
+        </form>
+      </section>
+    </div>
   </main>
+
+  <div class="modal hidden" id="dm-modal" aria-modal="true" role="dialog">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>发起私聊</h2>
+        <button class="modal-close" id="dm-close" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-hint">选择一位成员开始私聊。</p>
+      <div id="dm-member-list" class="dm-member-list"></div>
+    </div>
+  </div>
+
   <script type="module" src="./chat.js"></script>
 </body>
 </html>

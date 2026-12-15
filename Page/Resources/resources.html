@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>资料库 · SIC Web</title>
+  <script>try{if(localStorage.getItem('sic-web-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 </head>
 <body>
   <header class="page-header">
@@ -15,7 +16,9 @@
       <a href="/">首页</a>
       <a href="/Page/Chat/chat.html">聊天</a>
       <a href="/Page/Admin/admin.html">管理</a>
+      <a href="/Page/Profile/profile.html">我的</a>
     </nav>
+    <button type="button" class="icon-btn theme-toggle" aria-label="切换主题"></button>
   </header>
   <main class="page-main">
     <div class="page-title">
@@ -24,42 +27,170 @@
       <p>当前身份：<span class="role-tag" id="role-tag">加载中...</span></p>
     </div>
 
-    <div class="res-layout">
-      <section class="panel">
-        <div class="res-head">
-          <h2>资料列表</h2>
-          <button class="btn btn-outline" id="refresh-btn">刷新</button>
+    <section class="panel res-shell enter">
+      <div class="res-repo-head">
+        <span class="res-repo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+        </span>
+        <div class="res-repo-title">
+          <h2>实验室代码资料库</h2>
+          <p class="res-repo-meta">共 <strong id="res-total">0</strong> 个资料 · 文件存于私有存储，仅成员可下载</p>
         </div>
-        <div id="res-list">
-          <p class="res-empty">加载中...</p>
+      </div>
+
+      <nav class="res-tabs" role="tablist" aria-label="资料库子页面">
+        <button type="button" class="res-tab" id="tab-download" data-tab="download" role="tab" aria-controls="pane-download" aria-selected="true">下载资料</button>
+        <button type="button" class="res-tab" id="tab-upload" data-tab="upload" role="tab" aria-controls="pane-upload" aria-selected="false">上传资料</button>
+      </nav>
+
+      <!-- 子页面 1：下载资料 -->
+      <section class="res-pane" id="pane-download" role="tabpanel" aria-labelledby="tab-download">
+        <div class="res-toolbar">
+          <div class="res-search">
+            <svg class="res-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+            <input type="search" id="res-search" placeholder="搜索资料标题或文件名" autocomplete="off" aria-label="搜索资料">
+            <button type="button" class="res-search-clear hidden" id="res-search-clear" aria-label="清空搜索">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <select id="res-drive-filter" class="res-filter" aria-label="按网盘类型筛选">
+            <option value="">全部类型</option>
+          </select>
+          <div class="res-toolbar-actions">
+            <button type="button" class="btn btn-outline" id="refresh-btn">刷新</button>
+            <button type="button" class="btn btn-primary" id="goto-upload">上传资料</button>
+          </div>
         </div>
+
+        <div class="res-crumb hidden" id="res-crumb">
+          <button type="button" class="res-crumb-link" id="crumb-root">全部文件</button>
+          <span class="res-crumb-sep" aria-hidden="true">/</span>
+          <span class="res-crumb-current" id="crumb-name"></span>
+          <button type="button" class="btn btn-outline res-btn-sm" id="crumb-folder-download">下载文件夹</button>
+        </div>
+
+        <p class="form-error hidden" id="res-download-error" role="alert"></p>
+
+        <div class="res-table-wrap">
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th class="col-name">名称</th>
+                <th class="col-size">大小</th>
+                <th class="col-vis">可见范围</th>
+                <th class="col-date">上传时间</th>
+                <th class="col-action">操作</th>
+              </tr>
+            </thead>
+            <tbody id="res-tbody">
+              <tr><td colspan="5" class="res-empty loading">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="res-count" id="res-count"></p>
       </section>
 
-      <aside class="panel" id="upload-panel">
-        <h2>上传资料</h2>
-        <p class="res-hint">选择文件上传，单文件不超过 25MB。文件会存进项目仓库，成员可在列表下载。</p>
-        <form id="res-form">
-          <div class="field">
-            <label for="res-title">标题</label>
-            <input type="text" id="res-title" required placeholder="例如：2026 年度报告">
+      <!-- 子页面 2：上传资料 -->
+      <section class="res-pane hidden" id="pane-upload" role="tabpanel" aria-labelledby="tab-upload">
+        <form id="folder-form" class="folder-create">
+          <p class="upload-label">新建文件夹</p>
+          <div class="folder-create-row">
+            <div class="field">
+              <label class="sr-only" for="folder-name">文件夹名称</label>
+              <input type="text" id="folder-name" placeholder="文件夹名称" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="sr-only" for="folder-vis">文件夹可见范围</label>
+              <select id="folder-vis">
+                <option value="private">仅自己</option>
+                <option value="public">公开</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-outline" id="folder-create-btn">创建文件夹</button>
           </div>
-          <div class="field">
-            <label for="res-file">选择文件</label>
-            <input type="file" id="res-file" required>
-            <p class="field-hint" id="res-file-info">未选择文件（最大 25MB）</p>
-          </div>
-          <div class="field">
-            <label for="res-vis">可见范围</label>
-            <select id="res-vis">
-              <option value="internal">内部（仅成员）</option>
-              <option value="public">公开</option>
-            </select>
-          </div>
-          <p class="form-error hidden" id="res-error" role="alert"></p>
-          <button type="submit" class="btn btn-primary" id="res-submit">上传</button>
+          <p class="form-error hidden" id="folder-error" role="alert"></p>
+          <p class="form-success hidden" id="folder-success" role="status"></p>
         </form>
-      </aside>
-    </div>
+
+        <form id="res-form">
+          <div class="upload-grid">
+            <div class="upload-col-main">
+              <p class="upload-label">选择文件</p>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="点击或拖拽文件到此处上传">
+                <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V5"/><path d="M8 8l4-4 4 4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+                <p class="dropzone-title">将文件拖到此处，或 <span>点击选择文件</span></p>
+                <p class="dropzone-hint">单文件不超过 50MB</p>
+                <input type="file" id="res-file" hidden>
+              </div>
+              <div class="upload-file hidden" id="upload-file">
+                <svg class="upload-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/></svg>
+                <div class="upload-file-info">
+                  <span class="upload-file-name" id="res-file-name"></span>
+                  <span class="upload-file-meta" id="res-file-info">未选择文件（最大 50MB）</span>
+                </div>
+                <button type="button" class="upload-file-remove" id="res-file-remove" aria-label="移除已选文件">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="upload-col-side">
+              <div class="field">
+                <label for="res-title">标题</label>
+                <input type="text" id="res-title" required placeholder="例如：2026 年度报告" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="res-folder">保存到</label>
+                <select id="res-folder">
+                  <option value="">根目录</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="res-vis">可见范围</label>
+                <select id="res-vis">
+                  <option value="private">仅自己</option>
+                  <option value="public">公开</option>
+                </select>
+              </div>
+              <p class="res-hint">文件上传后会存进实验室私有存储，可在「下载资料」页查看并下载。</p>
+              <p class="form-error hidden" id="res-error" role="alert"></p>
+              <p class="form-success hidden" id="res-success" role="status"></p>
+              <button type="submit" class="btn btn-primary" id="res-submit">上传资料</button>
+            </div>
+          </div>
+        </form>
+
+        <form id="link-form" class="link-create">
+          <p class="upload-label">添加外链资料</p>
+          <p class="res-hint">网盘、视频等大文件不用传进站内，填标题和分享链接即可，不占存储空间；同一条资料可添加多个网盘链接。</p>
+          <div class="link-grid">
+            <div class="field link-title-field">
+              <label for="link-title">标题</label>
+              <input type="text" id="link-title" placeholder="例如：2026 电赛培训视频" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="link-folder">保存到</label>
+              <select id="link-folder">
+                <option value="">根目录</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="link-vis">可见范围</label>
+              <select id="link-vis">
+                <option value="private">仅自己</option>
+                <option value="public">公开</option>
+              </select>
+            </div>
+          </div>
+          <p class="upload-label">网盘链接 <span class="link-rows-hint">可添加多个网盘 / 备用链接</span></p>
+          <div id="link-rows" class="link-rows"></div>
+          <button type="button" class="btn btn-outline res-btn-add-row" id="link-add-row">＋ 添加一个链接</button>
+          <p class="form-error hidden" id="link-error" role="alert"></p>
+          <p class="form-success hidden" id="link-success" role="status"></p>
+          <button type="submit" class="btn btn-primary" id="link-submit">添加外链资料</button>
+        </form>
+      </section>
+    </section>
   </main>
   <script type="module" src="./resources.js"></script>
 </body>

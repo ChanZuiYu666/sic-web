@@ -100,13 +100,12 @@
 
 .btn-danger {
   background: var(--danger);
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  padding: 0.55rem 1rem;
-  border-radius: var(--r-sm);
-  font: inherit;
-  font-size: var(--fs-sm);
+  border-color: var(--danger);
+  color: oklch(1 0 0);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--danger) 88%, black);
 }
 
 .btn-danger:disabled {
@@ -114,9 +113,122 @@
   cursor: not-allowed;
 }
 
+/* 成员行里的删除按钮：默认低调描边，二次确认时变实心红 */
+.member-delete {
+  background: transparent;
+  border-color: var(--danger-line);
+  color: var(--danger);
+  padding: 0.4rem 0.7rem;
+}
+.member-delete:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+.member-delete.armed {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: oklch(1 0 0);
+}
+
+/* 报名审核 */
+.application-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.application-row:last-child {
+  border-bottom: none;
+}
+
+.application-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.application-name {
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+.application-status {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  border-radius: var(--r-pill);
+  padding: 0.1rem 0.55rem;
+  vertical-align: middle;
+}
+
+.application-status.pending {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.application-status.ok {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+}
+
+.application-status.no {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.application-meta {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.application-actions {
+  display: flex;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.application-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.credential-box {
+  margin-top: var(--sp-6);
+  padding: var(--sp-4);
+  border: 1px solid var(--primary-line);
+  border-radius: var(--r-md);
+  background: var(--primary-soft);
+}
+
+.credential-title {
+  font-weight: 600;
+  color: var(--primary-strong);
+  margin-bottom: var(--sp-2);
+}
+
+#credential-text {
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: var(--sp-4);
+}
+
 @media (max-width: 640px) {
   .member-row {
     flex-direction: column;
     align-items: flex-start;
   }
+  .application-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
+
+/* 成员/报名列表入场 */
+.member-row,
+.application-row { animation: enter-up 340ms var(--ease-enter) both; }

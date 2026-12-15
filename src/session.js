@@ -10,10 +10,12 @@ export async function getRole() {
   if (!user) return 'guest';
   const { data } = await supabase
     .from('profiles')
-    .select('role')
+    .select('role, is_member')
     .eq('id', user.id)
     .maybeSingle();
-  return data?.role || 'user';
+  // 被停用的账号即使能登录，也按游客处理，进不了成员页面
+  if (!data || data.is_member !== true) return 'guest';
+  return data.role || 'user';
 }
 
 export async function signOut() {

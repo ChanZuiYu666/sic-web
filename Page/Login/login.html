@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>登录 · SIC Web</title>
+  <script>try{if(localStorage.getItem('sic-web-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
   <link rel="stylesheet" href="./Login.css">
 </head>
 <body>
   <main class="login-layout">
-    <section class="brand-panel" aria-hidden="true">
+    <section class="brand-panel">
       <a class="brand" href="/">
         <svg viewBox="0 0 32 32"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         SIC<span class="brand-dot">.</span>
@@ -22,6 +23,7 @@
     </section>
 
     <section class="form-panel">
+      <button type="button" class="icon-btn theme-toggle login-theme" aria-label="切换主题"></button>
       <div class="form-wrap">
         <p class="eyebrow">SIGN IN</p>
         <h1>登录</h1>

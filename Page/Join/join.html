@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="加入 SIC 智能车实验室，一起参与全国大学生智能汽车竞赛与嵌入式项目">
+  <title>加入我们 · SIC Web</title>
+  <script>try{if(localStorage.getItem('sic-web-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      SIC<span class="brand-dot">.</span>
+    </a>
+    <nav>
+      <a href="/">首页</a>
+      <a href="/Page/Profile/profile.html">我的</a>
+    </nav>
+    <button type="button" class="icon-btn theme-toggle" aria-label="切换主题"></button>
+  </header>
+  <main class="page-main join-main">
+    <div class="page-title">
+      <p class="eyebrow">JOIN US</p>
+      <h1>加入我们</h1>
+      <p>和一群人一起，把想法做成能跑起来的车。</p>
+    </div>
+
+    <section class="panel join-intro">
+      <h2>我们在做什么</h2>
+      <p>SIC 智能车实验室以全国大学生智能汽车竞赛为核心，主要学习<strong>嵌入式代码</strong>与<strong>PCB 硬件设计</strong>两条线：写单片机程序、调传感器与控制算法，也自己画原理图、做电路板布局布线。我们看重的不是一开始就什么都会，而是愿意动手、愿意把问题查到底。</p>
+    </section>
+
+    <section class="join-grid">
+      <article class="panel join-card">
+        <span class="join-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16h16M5 16l1.5-5h11L19 16M7 11V8h10v3M8 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span>
+        <h3>智能汽车竞赛</h3>
+        <p>从机械结构、传感器到控制算法，完整参与一辆智能车的设计与调试。</p>
+      </article>
+      <article class="panel join-card">
+        <span class="join-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+        <h3>嵌入式与 PCB</h3>
+        <p>写单片机程序、做实时控制，也用 EDA 软件画原理图、设计电路板，把课堂知识用到真实项目里。</p>
+      </article>
+      <article class="panel join-card">
+        <span class="join-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 4v6c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V7z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg></span>
+        <h3>适合这样的你</h3>
+        <p>对智能车或嵌入式有兴趣，愿意投入时间，遇到问题愿意自己先查一查。</p>
+      </article>
+    </section>
+
+    <section class="panel join-contact">
+      <h2>报名加入</h2>
+      <p class="join-note">仅限应急管理大学学生。填写下方报名表提交后，由管理员审核；审核通过后即可用你的 QQ 邮箱登录，初始密码为 <code>Aa+学号</code>，登录后可以自行修改。</p>
+      <form id="join-form" class="join-form" novalidate>
+        <div class="join-field">
+          <label for="ap-college">学院</label>
+          <input type="text" id="ap-college" required autocomplete="off" placeholder="例如：信息工程学院">
+        </div>
+        <div class="join-field">
+          <label for="ap-major">专业</label>
+          <input type="text" id="ap-major" required autocomplete="off" placeholder="例如：计算机科学与技术">
+        </div>
+        <div class="join-field">
+          <label for="ap-sid">学号</label>
+          <input type="text" id="ap-sid" required autocomplete="off" placeholder="请输入学号">
+        </div>
+        <div class="join-field">
+          <label for="ap-name">姓名</label>
+          <input type="text" id="ap-name" required autocomplete="off" placeholder="请输入姓名">
+        </div>
+        <div class="join-field">
+          <label for="ap-gender">性别</label>
+          <select id="ap-gender" required>
+            <option value="">请选择</option>
+            <option value="男">男</option>
+            <option value="女">女</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="join-field">
+          <label for="ap-qq">QQ 号</label>
+          <input type="text" id="ap-qq" required inputmode="numeric" placeholder="用于生成登录邮箱">
+        </div>
+        <p class="join-field-error hidden" id="join-field-error" role="alert"></p>
+        <p class="join-form-error hidden" id="join-form-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary" id="join-submit">提交报名</button>
+      </form>
+      <p class="join-success hidden" id="join-success" role="status">报名已提交，请等待管理员审核。审核通过后即可登录。</p>
+      <a href="/Page/Login/login.html" class="btn btn-outline join-login" id="join-login-link">已有账号？去登录</a>
+    </section>
+  </main>
+  <script type="module" src="./join.js"></script>
+</body>
+</html>
