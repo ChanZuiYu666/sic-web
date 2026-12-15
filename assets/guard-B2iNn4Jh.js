@@ -1,1 +1,0 @@
-import{g as t,b as r,c as s}from"./auth-C2d11UcG.js";async function l(a){const e=await t(),n="/sic-web/";if(!e)return location.replace(n+"Page/Login/login.html"),null;const o=await r();return s(o,a)?{session:e,role:o}:(location.replace(n),null)}export{l as r};
